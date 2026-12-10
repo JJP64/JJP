@@ -16,7 +16,7 @@ const accessBadge: Record<Access, { label: string; tone: "accent" | "neutral" | 
 };
 
 export default function RolesAdmin() {
-  const { users, currentUser, setRole, reset } = useAccess();
+  const { users, currentUser, setRole, isLastAdmin, reset } = useAccess();
 
   return (
     <div className="space-y-4">
@@ -42,19 +42,27 @@ export default function RolesAdmin() {
                 <span className="font-medium text-gray-900">{user.name}</span>
                 {user.id === currentUser.id && <Badge tone="accent">Vous</Badge>}
               </span>,
-              <select
-                key="role"
-                aria-label={`Rôle de ${user.name}`}
-                value={user.role}
-                onChange={(e) => setRole(user.id, e.target.value as Role)}
-                className="h-4 rounded-lg border border-gray-300 bg-gray-50 px-1 text-sm text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {roles.map((role) => (
-                  <option key={role.id} value={role.id}>
-                    {role.label}
-                  </option>
-                ))}
-              </select>,
+              <span key="role" className="flex flex-wrap items-center gap-1">
+                <select
+                  aria-label={`Rôle de ${user.name}`}
+                  aria-describedby={isLastAdmin(user.id) ? "last-admin-note" : undefined}
+                  value={user.role}
+                  disabled={isLastAdmin(user.id)}
+                  onChange={(e) => setRole(user.id, e.target.value as Role)}
+                  className="h-5 rounded-lg border border-gray-300 bg-gray-50 px-1 text-sm text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+                >
+                  {roles.map((role) => (
+                    <option key={role.id} value={role.id}>
+                      {role.label}
+                    </option>
+                  ))}
+                </select>
+                {isLastAdmin(user.id) && (
+                  <span id="last-admin-note" className="text-xs text-gray-500">
+                    Seul administrateur : nommez-en un autre d&apos;abord
+                  </span>
+                )}
+              </span>,
             ])}
           />
         </div>

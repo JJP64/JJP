@@ -152,7 +152,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         aria-label="Modules"
         className="fixed inset-x-0 bottom-0 z-10 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <ul className={`grid h-8 ${visibleItems.length === 6 ? "grid-cols-6" : "grid-cols-5"}`}>
+        <ul className="grid h-8" style={{ gridTemplateColumns: `repeat(${visibleItems.length}, minmax(0, 1fr))` }}>
           {visibleItems.map((item) => {
             const active = isActive(item.href, pathname);
             return (

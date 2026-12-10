@@ -63,8 +63,21 @@ export const matrix: Record<Role, Record<ModuleId, Right>> = {
   },
 };
 
+export function isRole(value: unknown): value is Role {
+  return roles.some((r) => r.id === value);
+}
+
 export function accessTo(role: Role, module: ModuleId): Access {
-  return matrix[role][module].access;
+  return matrix[role]?.[module]?.access ?? "none";
+}
+
+const accessOrder: Access[] = ["none", "read", "write"];
+
+// The lowest right any role has on a module: what everyone can at least do.
+export function lowestAccess(module: ModuleId): Access {
+  return roles
+    .map((r) => accessTo(r.id, module))
+    .reduce((low, a) => (accessOrder.indexOf(a) < accessOrder.indexOf(low) ? a : low), "write");
 }
 
 // Module of a page address, or null for pages open to everyone (home, design system…).

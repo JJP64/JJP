@@ -31,8 +31,13 @@ export default function CameraPreview() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   // A read-only role (Lecteur) can look at scans but not launch one (HMX-002).
-  const { can, currentUser } = useAccess();
+  const { ready, can, currentUser } = useAccess();
   const readOnly = can("scanner") === "read";
+
+  // Switched to a read-only role while the camera is on: turn it off.
+  useEffect(() => {
+    if (readOnly && streamRef.current) stopCamera();
+  }, [readOnly]);
 
   function stopCamera() {
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -99,7 +104,7 @@ export default function CameraPreview() {
         </Button>
       ) : (
         <div className="space-y-1">
-          <Button onClick={startCamera} disabled={status === "starting" || readOnly} className="w-full sm:w-auto">
+          <Button onClick={startCamera} disabled={status === "starting" || readOnly || !ready} className="w-full sm:w-auto">
             Activer la caméra
           </Button>
           {readOnly && (

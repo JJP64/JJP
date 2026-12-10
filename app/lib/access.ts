@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { accessTo, type Access, type ModuleId, type Role } from "./permissions";
+import { accessTo, isRole, lowestAccess, type Access, type ModuleId, type Role } from "./permissions";
 
 // Current user and roles (HMX-002), for client components only.
 //
@@ -22,7 +22,7 @@ export const sampleUsers: User[] = [
 const STORAGE_KEY = "hmx:access";
 const CHANGE_EVENT = "hmx:access";
 
-type Stored = { currentUserId?: string; roles?: Record<string, Role> };
+type Stored = { currentUserId?: string; roles: Record<string, Role> };
 
 function subscribe(onChange: () => void) {
   window.addEventListener(CHANGE_EVENT, onChange);
@@ -42,12 +42,32 @@ function readRaw(): string {
   }
 }
 
+// Reads the stored text and keeps only valid values, so damaged or outdated data
+// (unknown user, removed role…) is ignored instead of breaking the app.
 function parse(raw: string): Stored {
+  let data: unknown;
   try {
-    return raw ? (JSON.parse(raw) as Stored) : {};
+    data = raw ? JSON.parse(raw) : null;
   } catch {
-    return {};
+    data = null;
   }
+  const stored: Stored = { roles: {} };
+  if (typeof data !== "object" || data === null || Array.isArray(data)) return stored;
+
+  const { currentUserId, roles } = data as Record<string, unknown>;
+  if (typeof currentUserId === "string" && sampleUsers.some((u) => u.id === currentUserId)) {
+    stored.currentUserId = currentUserId;
+  }
+  if (typeof roles === "object" && roles !== null && !Array.isArray(roles)) {
+    for (const [id, role] of Object.entries(roles)) {
+      if (sampleUsers.some((u) => u.id === id) && isRole(role)) stored.roles[id] = role;
+    }
+  }
+  return stored;
+}
+
+function usersFrom(stored: Stored): User[] {
+  return sampleUsers.map((u) => ({ ...u, role: stored.roles[u.id] ?? u.role }));
 }
 
 function write(stored: Stored) {
@@ -59,24 +79,47 @@ function write(stored: Stored) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
+export function resetAccess() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // storage blocked: nothing was saved anyway
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+const noSubscribe = () => () => {};
+
 export function useAccess() {
+  // false on the server and during hydration, true once the browser value is known.
+  // Until then, nothing role-specific is shown (no flash of the admin view).
+  const ready = useSyncExternalStore(noSubscribe, () => true, () => false);
   const raw = useSyncExternalStore(subscribe, readRaw, () => "");
   const stored = useMemo(() => parse(raw), [raw]);
 
-  const users = useMemo(
-    () => sampleUsers.map((u) => ({ ...u, role: stored.roles?.[u.id] ?? u.role })),
-    [stored],
-  );
+  const users = useMemo(() => usersFrom(stored), [stored]);
   const currentUser = users.find((u) => u.id === stored.currentUserId) ?? users[0];
+  const adminCount = users.filter((u) => u.role === "admin").length;
+
+  // The app always keeps at least one administrator, so the Admin module stays reachable.
+  const isLastAdmin = useCallback(
+    (id: string) => adminCount === 1 && users.find((u) => u.id === id)?.role === "admin",
+    [adminCount, users],
+  );
 
   const setCurrentUser = useCallback((id: string) => write({ ...parse(readRaw()), currentUserId: id }), []);
   const setRole = useCallback((id: string, role: Role) => {
     const current = parse(readRaw());
-    write({ ...current, roles: { ...current.roles, [id]: role } });
+    const next = { ...current, roles: { ...current.roles, [id]: role } };
+    if (!usersFrom(next).some((u) => u.role === "admin")) return; // would remove the last admin
+    write(next);
   }, []);
-  const reset = useCallback(() => write({}), []);
 
-  const can = useCallback((module: ModuleId): Access => accessTo(currentUser.role, module), [currentUser.role]);
+  // Before the browser value is known, use the lowest right any role has.
+  const can = useCallback(
+    (module: ModuleId): Access => (ready ? accessTo(currentUser.role, module) : lowestAccess(module)),
+    [ready, currentUser.role],
+  );
 
-  return { users, currentUser, setCurrentUser, setRole, reset, can };
+  return { ready, users, currentUser, setCurrentUser, setRole, isLastAdmin, reset: resetAccess, can };
 }
