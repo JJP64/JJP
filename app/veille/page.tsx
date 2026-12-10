@@ -8,6 +8,7 @@ export default function VeillePage() {
     <ModulePlaceholder
       title="Veille concurrentielle"
       description="Suivez les actualités des concurrents (sites web et LinkedIn) et lisez un résumé par concurrent."
+      module="veille"
       epic="E3"
     />
   );

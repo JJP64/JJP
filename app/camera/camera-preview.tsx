@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../components/ui/button";
+import { useAccess } from "../lib/access";
+import { roleLabel } from "../lib/permissions";
 import { ErrorState } from "../components/ui/error-state";
 
 // Shows a live preview of the device camera. Nothing is recorded or sent anywhere:
@@ -28,6 +30,9 @@ export default function CameraPreview() {
   const streamRef = useRef<MediaStream | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  // A read-only role (Lecteur) can look at scans but not launch one (HMX-002).
+  const { can, currentUser } = useAccess();
+  const readOnly = can("scanner") === "read";
 
   function stopCamera() {
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -93,9 +98,16 @@ export default function CameraPreview() {
           Arrêter la caméra
         </Button>
       ) : (
-        <Button onClick={startCamera} disabled={status === "starting"} className="w-full sm:w-auto">
-          Activer la caméra
-        </Button>
+        <div className="space-y-1">
+          <Button onClick={startCamera} disabled={status === "starting" || readOnly} className="w-full sm:w-auto">
+            Activer la caméra
+          </Button>
+          {readOnly && (
+            <p className="text-sm text-gray-600">
+              Votre rôle ({roleLabel(currentUser.role)}) permet de consulter les scans, pas d&apos;en lancer.
+            </p>
+          )}
+        </div>
       )}
     </div>
   );

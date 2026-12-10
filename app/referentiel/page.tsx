@@ -8,6 +8,7 @@ export default function ReferentielPage() {
     <ModulePlaceholder
       title="Référentiel APEM"
       description="Les produits APEM structurés, qui servent de référence à toutes les comparaisons."
+      module="referentiel"
       epic="E2"
     />
   );

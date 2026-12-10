@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type ReactNode } from "react";
+import { UserInitials, UserSwitcher } from "./access";
 import { Badge } from "./ui/badge";
+import { useAccess } from "../lib/access";
+import { moduleForPath } from "../lib/permissions";
 import { collapseIcon, designSystemIcon, isActive, navItems } from "./nav-items";
 
 // Frame shared by every page (HMX-012):
 // - from 768 px: a left sidebar that can be collapsed to icons only (choice remembered);
-// - below 768 px: a top bar with the logo and a bottom tab bar with the 6 modules.
+// - below 768 px: a top bar with the logo and a bottom tab bar with the modules.
+// Modules the current role cannot open are hidden (HMX-002).
 
 // ---- Collapsed state, remembered in the browser ----
 
@@ -46,6 +50,11 @@ function writeCollapsed(value: boolean) {
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const collapsed = useSyncExternalStore(subscribeCollapsed, readCollapsed, () => false);
+  const { can } = useAccess();
+  const visibleItems = navItems.filter((item) => {
+    const itemModule = moduleForPath(item.href);
+    return itemModule === null || can(itemModule) !== "none";
+  });
 
   const linkBase =
     "flex h-5 items-center gap-2 rounded-lg px-1 text-sm font-medium transition-colors " +
@@ -71,7 +80,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
         <nav aria-label="Modules" className="mt-3 flex-1">
           <ul className="space-y-1">
-            {navItems.map((item) => {
+            {visibleItems.map((item) => {
               const active = isActive(item.href, pathname);
               return (
                 <li key={item.href}>
@@ -96,6 +105,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="space-y-1 border-t border-gray-200 pt-2">
+          {collapsed ? <UserInitials /> : <UserSwitcher />}
           <Link
             href="/design-system"
             aria-current={isActive("/design-system", pathname) ? "page" : undefined}
@@ -123,10 +133,16 @@ export default function AppShell({ children }: { children: ReactNode }) {
       {/* Page content; leaves room for the bottom tab bar on mobile */}
       <div className="flex min-w-0 flex-1 flex-col pb-8 md:pb-0">
         <header className="flex items-center justify-between border-b border-gray-200 bg-white px-2 py-2 md:hidden">
-          <Link href="/" className="text-lg font-bold tracking-tight text-primary">
+          <Link href="/" className="whitespace-nowrap text-lg font-bold tracking-tight text-primary">
             HMI Explorer
           </Link>
-          <Badge>Version de test</Badge>
+          <div className="flex min-w-0 items-center gap-1">
+            {/* Not enough room for the badge next to the user picker on small phones */}
+            <span className="hidden sm:block">
+              <Badge>Version de test</Badge>
+            </span>
+            <UserSwitcher compact />
+          </div>
         </header>
         {children}
       </div>
@@ -136,8 +152,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
         aria-label="Modules"
         className="fixed inset-x-0 bottom-0 z-10 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <ul className="grid h-8 grid-cols-6">
-          {navItems.map((item) => {
+        <ul className={`grid h-8 ${visibleItems.length === 6 ? "grid-cols-6" : "grid-cols-5"}`}>
+          {visibleItems.map((item) => {
             const active = isActive(item.href, pathname);
             return (
               <li key={item.href}>
