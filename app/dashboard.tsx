@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Badge, type BadgeTone } from "./components/ui/badge";
 import { Card } from "./components/ui/card";
+import { EmptyState } from "./components/ui/empty-state";
 import type { Comparison, NewsItem, Outcome, Scan } from "./lib/sample-data";
 
 // Home dashboard (HMX-011): three blocks and a "new since your last visit" counter.
@@ -72,17 +73,23 @@ type BlockProps = {
   title: string;
   newCount: number;
   footer: ReactNode;
+  isEmpty: boolean;
+  empty: ReactNode; // shown instead of the list when there is nothing to show (HMX-013)
   children: ReactNode;
 };
 
-function Block({ title, newCount, footer, children }: BlockProps) {
+function Block({ title, newCount, footer, isEmpty, empty, children }: BlockProps) {
   return (
     <Card className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-1">
         <h2 className="text-base font-semibold text-gray-900">{title}</h2>
         {newCount > 0 && <Badge tone="accent">{newCount} nouv.</Badge>}
       </div>
-      <ul className="mt-2 flex-1 divide-y divide-gray-200">{children}</ul>
+      {isEmpty ? (
+        <div className="flex flex-1 items-center justify-center">{empty}</div>
+      ) : (
+        <ul className="mt-2 flex-1 divide-y divide-gray-200">{children}</ul>
+      )}
       <div className="mt-2 border-t border-gray-200 pt-2 text-sm">{footer}</div>
     </Card>
   );
@@ -145,7 +152,18 @@ export default function Dashboard({ news, comparisons, scans }: DashboardProps) 
       </div>
 
       <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
-        <Block title="Dernières actus concurrents" newCount={newNews} footer={<SeeAll href="/veille" />}>
+        <Block
+          title="Dernières actus concurrents"
+          newCount={newNews}
+          footer={<SeeAll href="/veille" />}
+          isEmpty={news.length === 0}
+          empty={
+            <EmptyState
+              title="Aucune actualité pour l'instant"
+              description="Les actualités apparaîtront ici dès que des sources de veille seront suivies."
+            />
+          }
+        >
           {latest(news).map((item) => (
             <Row key={item.id} isNewItem={isNew(item.date, previous)}>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -156,7 +174,18 @@ export default function Dashboard({ news, comparisons, scans }: DashboardProps) 
           ))}
         </Block>
 
-        <Block title="Comparatifs récents" newCount={newComparisons} footer={<SeeAll href="/comparateur" />}>
+        <Block
+          title="Comparatifs récents"
+          newCount={newComparisons}
+          footer={<SeeAll href="/comparateur" />}
+          isEmpty={comparisons.length === 0}
+          empty={
+            <EmptyState
+              title="Aucun comparatif pour l'instant"
+              description="Importez une datasheet concurrente pour la comparer aux produits APEM."
+            />
+          }
+        >
           {latest(comparisons).map((item) => (
             <Row key={item.id} isNewItem={isNew(item.date, previous)}>
               <p className="text-sm font-medium text-gray-900">{item.apemProduct}</p>
@@ -172,6 +201,13 @@ export default function Dashboard({ news, comparisons, scans }: DashboardProps) 
         <Block
           title="Derniers scans"
           newCount={newScans}
+          isEmpty={scans.length === 0}
+          empty={
+            <EmptyState
+              title="Aucun scan pour l'instant"
+              description="Photographiez une HMI pour l'identifier."
+            />
+          }
           footer={
             <Link href="/camera" className="font-medium text-accent hover:underline">
               Tester la caméra →

@@ -42,3 +42,13 @@ Dans `app/components/ui/` :
 | Carte | `card.tsx` | `Card`, `CardTitle`, `CardText` | Regroupe un contenu lié. |
 | Badge | `badge.tsx` | `neutral`, `accent`, `success`, `warning`, `danger` | Un ou deux mots. |
 | Tableau | `table.tsx` | — | Défile horizontalement sur petit écran. |
+| Squelette | `skeleton.tsx` | — | Reprend la forme du contenu attendu pendant un chargement. |
+| État vide | `empty-state.tsx` | titre, description, action | Dire pourquoi c'est vide et proposer la prochaine action. |
+| Erreur | `error-state.tsx` | titre, description, actions | Français simple, aucun détail technique, toujours au moins une action (Réessayer, Retour…). |
+| Progression | `progress.tsx` | `running`, `done`, `error` | Barre + étapes nommées pour les traitements longs. Étapes prêtes dans `app/lib/progress-steps.ts`. |
+
+## États de page
+
+- `app/loading.tsx` : squelette affiché pendant le chargement d'une page.
+- `app/error.tsx` : si une page plante, message « Une erreur est survenue » avec « Réessayer » et « Retour au tableau de bord ».
+- `app/not-found.tsx` : « Page introuvable » pour une adresse inconnue.

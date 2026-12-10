@@ -3,7 +3,11 @@ import type { ReactNode } from "react";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Card, CardText, CardTitle } from "../components/ui/card";
+import { EmptyState } from "../components/ui/empty-state";
+import { ErrorState } from "../components/ui/error-state";
+import { Skeleton } from "../components/ui/skeleton";
 import { Table } from "../components/ui/table";
+import ProgressDemo from "./progress-demo";
 
 // Living documentation of the design system (HMX-010). All data below is made up.
 
@@ -141,6 +145,48 @@ export default function DesignSystemPage() {
             ["Protocole", "CAN J1939", "Non spécifié", <Badge key="d">Non spécifié</Badge>],
           ]}
         />
+      </Section>
+
+      <Section title="Chargement" description="Pendant un chargement, des squelettes gris reprennent la forme du contenu attendu, au lieu d'une page blanche.">
+        <Card role="status" className="space-y-2">
+          <span className="sr-only">Chargement…</span>
+          <Skeleton className="h-3 w-20" />
+          <div className="space-y-1">
+            <Skeleton className="h-1 w-12" />
+            <Skeleton className="h-2 w-full" />
+          </div>
+          <div className="space-y-1">
+            <Skeleton className="h-1 w-12" />
+            <Skeleton className="h-2 w-3/4" />
+          </div>
+        </Card>
+      </Section>
+
+      <Section title="États vides" description="Quand une liste est vide, on explique pourquoi et on propose la prochaine action.">
+        <Card>
+          <EmptyState
+            title="Aucun scan pour l'instant"
+            description="Photographiez une HMI pour l'identifier."
+            action={<Button variant="secondary">Tester la caméra</Button>}
+          />
+        </Card>
+      </Section>
+
+      <Section title="Erreurs" description="Un message en français simple, sans détail technique, avec toujours une action pour s'en sortir.">
+        <ErrorState
+          title="Le comparatif n'a pas pu être chargé"
+          description="La connexion a peut-être été interrompue. Réessayez dans un instant."
+          actions={
+            <>
+              <Button>Réessayer</Button>
+              <Button variant="secondary">Retour au tableau de bord</Button>
+            </>
+          }
+        />
+      </Section>
+
+      <Section title="Progression" description="Pour les traitements longs (extraction de datasheet PDF, analyse de photo) : une barre et des étapes nommées. Démonstration simulée, rien n'est envoyé.">
+        <ProgressDemo />
       </Section>
     </main>
   );

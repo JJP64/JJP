@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../components/ui/button";
+import { ErrorState } from "../components/ui/error-state";
 
 // Shows a live preview of the device camera. Nothing is recorded or sent anywhere:
 // this only proves that the browser can access the camera (HMX-004).
@@ -81,13 +82,13 @@ export default function CameraPreview() {
         )}
       </div>
 
-      {status === "error" && (
-        <p role="alert" className="rounded-lg bg-danger-soft px-2 py-1 text-sm text-danger">
-          {message}
-        </p>
-      )}
-
-      {status === "on" ? (
+      {status === "error" ? (
+        <ErrorState
+          title="Caméra indisponible"
+          description={message}
+          actions={<Button onClick={startCamera}>Réessayer</Button>}
+        />
+      ) : status === "on" ? (
         <Button variant="secondary" onClick={stopCamera} className="w-full sm:w-auto">
           Arrêter la caméra
         </Button>
