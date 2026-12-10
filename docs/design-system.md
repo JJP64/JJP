@@ -13,7 +13,6 @@ La palette est restreinte : les couleurs par défaut de Tailwind sont désactiv�
 | `accent` | `#0E7490` | Seule couleur d'accent : liens, focus clavier, mise en avant |
 | `gray-50` → `gray-900` | | Fonds, bordures, textes |
 | `success`, `warning`, `danger` | `#15803D`, `#B45309`, `#B91C1C` | Uniquement pour les badges et les messages d'état |
-
 | `surface` | `#FFFFFF` | Fond des cartes, du menu et des barres |
 | `on-fill` | `#FFFFFF` | Texte posé sur une couleur pleine (bouton principal, pastilles d'étape) |
 | `media` | `#0F172A` | Fond derrière les photos et la vidéo, sombre dans les deux modes |
