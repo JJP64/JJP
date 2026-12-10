@@ -26,7 +26,7 @@ export function UserSwitcher({ compact = false }: { compact?: boolean }) {
         <select
           value={currentUser.id}
           onChange={(e) => setCurrentUser(e.target.value)}
-          className={`${selectClasses} ${compact ? "max-w-20" : "mt-1"}`}
+          className={`${selectClasses} ${compact ? "max-w-16" : "mt-1"}`}
         >
           {users.map((user) => (
             <option key={user.id} value={user.id}>
@@ -37,7 +37,7 @@ export function UserSwitcher({ compact = false }: { compact?: boolean }) {
         </select>
       ) : (
         // Placeholder until the browser value is known: no flash of the wrong user.
-        <select disabled className={`${selectClasses} ${compact ? "max-w-20" : "mt-1"}`}>
+        <select disabled className={`${selectClasses} ${compact ? "max-w-16" : "mt-1"}`}>
           <option>Chargement…</option>
         </select>
       )}

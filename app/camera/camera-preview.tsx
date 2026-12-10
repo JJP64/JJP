@@ -77,7 +77,7 @@ export default function CameraPreview() {
 
   return (
     <div className="space-y-2">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-900">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-media">
         <video
           ref={videoRef}
           autoPlay
@@ -86,7 +86,7 @@ export default function CameraPreview() {
           className={`h-full w-full object-cover ${status === "on" ? "" : "hidden"}`}
         />
         {status !== "on" && (
-          <p className="absolute inset-0 flex items-center justify-center px-3 text-center text-sm text-gray-400">
+          <p className="absolute inset-0 flex items-center justify-center px-3 text-center text-sm text-white">
             {status === "starting" ? "Activation de la caméra…" : "Caméra éteinte"}
           </p>
         )}

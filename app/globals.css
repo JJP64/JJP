@@ -11,6 +11,13 @@
 
   --color-white: #ffffff;
 
+  /* Background of cards and bars (white in light mode, dark in dark mode). */
+  --color-surface: #ffffff;
+  /* Text on a filled color (primary button, done/error step icons). */
+  --color-on-fill: #ffffff;
+  /* Background behind photos and video: stays dark in both modes. */
+  --color-media: #0f172a;
+
   /* Primary: APEM navy. Placeholder value until the official APEM / IDEC charter is known. */
   --color-primary: #0b2545;
   --color-primary-hover: #13315c;
@@ -46,6 +53,44 @@
 @theme inline {
   /* Single sans-serif typeface: Inter, loaded in app/layout.tsx */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+  Dark mode (HMX-014). The <html> element gets data-theme="dark" (set in app/layout.tsx
+  before the first paint, then by the toggle in the menu). Every utility class uses these
+  variables, so the whole app switches at once. All text/background pairs meet WCAG AA:
+  see docs/design-system.md.
+*/
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface: #151e2e;
+  --color-on-fill: #0b1220;
+
+  --color-primary: #8ab4f8;
+  --color-primary-hover: #a8c7fa;
+  --color-primary-soft: #1c2d4a;
+
+  /* Grays are inverted: gray-50 is the darkest (page background), gray-900 the lightest (text). */
+  --color-gray-50: #0b1220;
+  --color-gray-100: #1f2a3d;
+  --color-gray-200: #2c3a50;
+  --color-gray-300: #3d4d66;
+  --color-gray-400: #7a8aa3;
+  --color-gray-500: #94a3b8;
+  --color-gray-600: #aebbcd;
+  --color-gray-700: #cbd5e1;
+  --color-gray-900: #f1f5f9;
+
+  --color-accent: #22b8cf;
+  --color-accent-soft: #0f3540;
+
+  --color-success: #4ade80;
+  --color-success-soft: #10331f;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #3a2a0b;
+  --color-danger: #f87171;
+  --color-danger-soft: #3d1616;
 }
 
 body {

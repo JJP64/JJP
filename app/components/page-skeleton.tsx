@@ -11,7 +11,7 @@ export default function PageSkeleton() {
       <Skeleton className="mt-2 h-2 w-40 max-w-full" />
       <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((block) => (
-          <div key={block} className="rounded-xl border border-gray-200 bg-white p-3">
+          <div key={block} className="rounded-xl border border-gray-200 bg-surface p-3">
             <Skeleton className="h-3 w-20" />
             <div className="mt-3 space-y-2">
               {[0, 1, 2].map((row) => (
