@@ -97,8 +97,12 @@ function Row({ isNewItem, children }: { isNewItem: boolean; children: ReactNode 
   );
 }
 
-function ComingSoon() {
-  return <span className="text-gray-400">Tout voir · bientôt disponible</span>;
+function SeeAll({ href }: { href: string }) {
+  return (
+    <Link href={href} className="font-medium text-accent hover:underline">
+      Tout voir →
+    </Link>
+  );
 }
 
 // ---- Dashboard ----
@@ -141,7 +145,7 @@ export default function Dashboard({ news, comparisons, scans }: DashboardProps) 
       </div>
 
       <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
-        <Block title="Dernières actus concurrents" newCount={newNews} footer={<ComingSoon />}>
+        <Block title="Dernières actus concurrents" newCount={newNews} footer={<SeeAll href="/veille" />}>
           {latest(news).map((item) => (
             <Row key={item.id} isNewItem={isNew(item.date, previous)}>
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -152,7 +156,7 @@ export default function Dashboard({ news, comparisons, scans }: DashboardProps) 
           ))}
         </Block>
 
-        <Block title="Comparatifs récents" newCount={newComparisons} footer={<ComingSoon />}>
+        <Block title="Comparatifs récents" newCount={newComparisons} footer={<SeeAll href="/comparateur" />}>
           {latest(comparisons).map((item) => (
             <Row key={item.id} isNewItem={isNew(item.date, previous)}>
               <p className="text-sm font-medium text-gray-900">{item.apemProduct}</p>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Badge } from "../components/ui/badge";
-import { Button, ButtonLink } from "../components/ui/button";
+import { Button } from "../components/ui/button";
 import { Card, CardText, CardTitle } from "../components/ui/card";
 import { Table } from "../components/ui/table";
 
@@ -45,10 +45,7 @@ function Section({ title, description, children }: { title: string; description:
 export default function DesignSystemPage() {
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-2 py-4 sm:px-3 sm:py-6">
-      <ButtonLink href="/" variant="ghost" className="-ml-2">
-        ← Accueil
-      </ButtonLink>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Design system</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Design system</h1>
       <p className="mt-1 max-w-2xl text-gray-600">
         Les règles visuelles de HMI Explorer : couleurs, police, espacements et composants.
         Le détail des règles est dans <code className="text-sm">docs/design-system.md</code>.
