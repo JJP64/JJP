@@ -1,18 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  HMI Explorer design system (HMX-010). Rules are documented in docs/design-system.md
+  and shown live on the /design-system page.
+*/
+
+@theme {
+  /* Restricted palette: remove Tailwind's default colors so only the ones below exist. */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+
+  /* Primary: APEM navy. Placeholder value until the official APEM / IDEC charter is known. */
+  --color-primary: #0b2545;
+  --color-primary-hover: #13315c;
+  --color-primary-soft: #e7ecf3;
+
+  /* Neutral grays */
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-900: #0f172a;
+
+  /* The single accent color */
+  --color-accent: #0e7490;
+  --color-accent-soft: #e0f2f6;
+
+  /* Status colors, only for badges and messages */
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+
+  /* 8 px grid: one spacing unit = 8 px, so p-1 = 8 px, p-2 = 16 px, p-3 = 24 px… */
+  --spacing: 0.5rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Single sans-serif typeface: Inter, loaded in app/layout.tsx */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-gray-50);
+  color: var(--color-gray-900);
 }
