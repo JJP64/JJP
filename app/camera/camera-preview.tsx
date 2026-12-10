@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "../components/ui/button";
 
 // Shows a live preview of the device camera. Nothing is recorded or sent anywhere:
 // this only proves that the browser can access the camera (HMX-004).
@@ -64,8 +65,8 @@ export default function CameraPreview() {
   }, []);
 
   return (
-    <div className="space-y-4">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-900">
+    <div className="space-y-2">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-900">
         <video
           ref={videoRef}
           autoPlay
@@ -74,35 +75,26 @@ export default function CameraPreview() {
           className={`h-full w-full object-cover ${status === "on" ? "" : "hidden"}`}
         />
         {status !== "on" && (
-          <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-zinc-400">
+          <p className="absolute inset-0 flex items-center justify-center px-3 text-center text-sm text-gray-400">
             {status === "starting" ? "Activation de la caméra…" : "Caméra éteinte"}
           </p>
         )}
       </div>
 
       {status === "error" && (
-        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <p role="alert" className="rounded-lg bg-danger-soft px-2 py-1 text-sm text-danger">
           {message}
         </p>
       )}
 
       {status === "on" ? (
-        <button
-          type="button"
-          onClick={stopCamera}
-          className="w-full rounded-lg border border-zinc-300 bg-white px-5 py-3 font-medium text-zinc-800 hover:bg-zinc-100 sm:w-auto"
-        >
+        <Button variant="secondary" onClick={stopCamera} className="w-full sm:w-auto">
           Arrêter la caméra
-        </button>
+        </Button>
       ) : (
-        <button
-          type="button"
-          onClick={startCamera}
-          disabled={status === "starting"}
-          className="w-full rounded-lg bg-zinc-900 px-5 py-3 font-medium text-white hover:bg-zinc-700 disabled:opacity-50 sm:w-auto"
-        >
+        <Button onClick={startCamera} disabled={status === "starting"} className="w-full sm:w-auto">
           Activer la caméra
-        </button>
+        </Button>
       )}
     </div>
   );
