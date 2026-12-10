@@ -14,7 +14,7 @@ export function ErrorState({ title, description, actions, className = "" }: Erro
   return (
     <div
       role="alert"
-      className={`flex gap-2 rounded-xl border border-danger-soft bg-white p-3 ${className}`.trim()}
+      className={`flex gap-2 rounded-xl border border-danger-soft bg-surface p-3 ${className}`.trim()}
     >
       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-danger-soft text-danger" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

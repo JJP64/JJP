@@ -13,8 +13,34 @@ La palette est restreinte : les couleurs par défaut de Tailwind sont désactiv�
 | `accent` | `#0E7490` | Seule couleur d'accent : liens, focus clavier, mise en avant |
 | `gray-50` → `gray-900` | | Fonds, bordures, textes |
 | `success`, `warning`, `danger` | `#15803D`, `#B45309`, `#B91C1C` | Uniquement pour les badges et les messages d'état |
+| `surface` | `#FFFFFF` | Fond des cartes, du menu et des barres |
+| `on-fill` | `#FFFFFF` | Texte posé sur une couleur pleine (bouton principal, pastilles d'étape) |
+| `media` | `#0F172A` | Fond derrière les photos et la vidéo, sombre dans les deux modes |
 
 > ⚠️ Le navy et l'accent sont **provisoires** en attendant la charte APEM / IDEC. Pour les changer, modifiez seulement les valeurs dans `app/globals.css`.
+
+Les noms de couleurs décrivent un **rôle**, pas une teinte. Utilisez `bg-surface` pour un fond de carte (pas `bg-white`) et `text-on-fill` pour un texte sur une couleur pleine (pas `text-white`), sinon le mode sombre ne s'appliquera pas.
+
+## Mode sombre
+
+Story HMX-014. Un bouton soleil / lune, dans le menu latéral (et en haut de l'écran sur mobile), bascule entre clair et sombre.
+
+- Au premier passage, l'application suit le réglage de l'appareil. Ensuite, le choix est retenu dans le navigateur (`localStorage`, clé `hmx:theme`).
+- Le thème est porté par `<html data-theme="dark">`. Un petit script dans `app/layout.tsx` l'applique avant l'affichage : pas de flash blanc.
+- Les valeurs sombres sont dans `app/globals.css`, bloc `[data-theme="dark"]`. Les pages n'ont rien à faire : toutes les classes utilisent les mêmes noms de couleurs.
+
+| Nom | Clair | Sombre |
+| --- | --- | --- |
+| `gray-50` (fond de page) | `#F8FAFC` | `#0B1220` |
+| `surface` (cartes) | `#FFFFFF` | `#151E2E` |
+| `gray-200` (bordures) | `#E2E8F0` | `#2C3A50` |
+| `gray-600` (texte secondaire) | `#475569` | `#AEBBCD` |
+| `gray-900` (texte principal) | `#0F172A` | `#F1F5F9` |
+| `primary` | `#0B2545` | `#8AB4F8` |
+| `accent` | `#0E7490` | `#22B8CF` |
+| `success`, `warning`, `danger` | `#15803D`, `#B45309`, `#B91C1C` | `#4ADE80`, `#FBBF24`, `#F87171` |
+
+**Contrastes WCAG AA** (4,5:1 pour le texte, 3:1 pour les icônes) : vérifiés pour chaque paire texte / fond utilisée, dans les deux modes. Le plus faible en sombre : rouge `danger` sur son fond léger, 5,7:1. Le plus faible en clair : `warning` sur son fond léger, 4,5:1. Le texte `gray-400` est trop pâle en clair (2,6:1) : réservez-le aux éléments décoratifs.
 
 ## Police
 
