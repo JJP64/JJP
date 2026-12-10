@@ -13,7 +13,7 @@ type EmptyStateProps = {
 export function EmptyState({ title, description, action, className = "" }: EmptyStateProps) {
   return (
     <div className={`flex flex-col items-center px-2 py-4 text-center ${className}`.trim()}>
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gray-100 text-gray-400" aria-hidden="true">
+      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gray-100 text-gray-500" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
           <path d="M4 13h4l2 3h4l2-3h4" />
           <path d="M5 13l2-8h10l2 8v6H5z" />

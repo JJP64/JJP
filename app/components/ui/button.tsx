@@ -14,8 +14,8 @@ const base =
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover",
-  secondary: "border border-gray-300 bg-white text-gray-900 hover:bg-gray-100",
+  primary: "bg-primary text-on-fill hover:bg-primary-hover",
+  secondary: "border border-gray-300 bg-surface text-gray-900 hover:bg-gray-100",
   ghost: "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
 };
 

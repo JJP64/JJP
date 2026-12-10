@@ -60,7 +60,7 @@ export function Progress({ label, steps, current, status }: ProgressProps) {
               <span
                 className={
                   state === "pending"
-                    ? "text-gray-400"
+                    ? "text-gray-500"
                     : state === "error"
                       ? "font-medium text-danger"
                       : state === "active"
@@ -88,9 +88,9 @@ function StepIcon({ state }: { state: "done" | "active" | "error" | "pending" })
     );
   }
   const styles = {
-    done: "bg-success text-white",
-    error: "bg-danger text-white",
-    pending: "border border-gray-300 bg-white",
+    done: "bg-success text-on-fill",
+    error: "bg-danger text-on-fill",
+    pending: "border border-gray-300 bg-surface",
   }[state];
   return (
     <span aria-hidden="true" className={`flex h-2 w-2 shrink-0 items-center justify-center rounded-full ${styles}`}>

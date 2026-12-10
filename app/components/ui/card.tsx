@@ -1,11 +1,11 @@
 import type { ComponentProps } from "react";
 
-// Card of the design system (HMX-010): a white block that groups related content.
+// Card of the design system (HMX-010): a block on the surface color that groups related content.
 
 export function Card({ className = "", ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={`rounded-xl border border-gray-200 bg-white p-3 ${className}`.trim()}
+      className={`rounded-xl border border-gray-200 bg-surface p-3 ${className}`.trim()}
       {...props}
     />
   );

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Badge } from "../components/ui/badge";
-import { Button } from "../components/ui/button";
+import { Button, buttonClasses } from "../components/ui/button";
 import { Card, CardText, CardTitle } from "../components/ui/card";
 import { EmptyState } from "../components/ui/empty-state";
 import { ErrorState } from "../components/ui/error-state";
 import { Skeleton } from "../components/ui/skeleton";
 import { Table } from "../components/ui/table";
+import { ThemeToggle } from "../components/theme-toggle";
 import ProgressDemo from "./progress-demo";
 
 // Living documentation of the design system (HMX-010). All data below is made up.
@@ -55,10 +56,10 @@ export default function DesignSystemPage() {
         Le détail des règles est dans <code className="text-sm">docs/design-system.md</code>.
       </p>
 
-      <Section title="Couleurs" description="Palette restreinte : un navy, des gris neutres, une seule couleur d'accent. Les couleurs d'état servent uniquement aux badges et aux messages.">
+      <Section title="Couleurs" description="Palette restreinte : un navy, des gris neutres, une seule couleur d'accent. Les couleurs d'état servent uniquement aux badges et aux messages. Les valeurs indiquées sont celles du mode clair.">
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {colors.map((color) => (
-            <li key={color.name} className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white p-2">
+            <li key={color.name} className="flex items-center gap-2 rounded-xl border border-gray-200 bg-surface p-2">
               <span className={`h-6 w-6 shrink-0 rounded-lg border border-gray-200 ${color.swatch}`} />
               <span>
                 <span className="block text-sm font-semibold text-gray-900">
@@ -69,6 +70,13 @@ export default function DesignSystemPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section title="Mode sombre" description="Chaque couleur a une version sombre : les gris s'inversent, le navy et l'accent s'éclaircissent. Tous les textes respectent le contraste WCAG AA dans les deux modes. Au premier passage, l'application suit le réglage de l'appareil ; ensuite, le choix est retenu dans le navigateur.">
+        <Card className="flex flex-wrap items-center gap-2">
+          <ThemeToggle showLabel className={buttonClasses("secondary")} />
+          <span className="text-sm text-gray-600">Même bouton que dans le menu (icône soleil / lune).</span>
+        </Card>
       </Section>
 
       <Section title="Typographie" description="Une seule police sans-serif : Inter. La hiérarchie se fait par la taille et la graisse, pas par la couleur.">

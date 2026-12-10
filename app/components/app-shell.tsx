@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Badge } from "./ui/badge";
+import { ThemeToggle } from "./theme-toggle";
 import { collapseIcon, designSystemIcon, isActive, navItems } from "./nav-items";
 
 // Frame shared by every page (HMX-012):
@@ -56,7 +57,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-full flex-1">
       {/* Sidebar, from 768 px */}
       <aside
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-gray-200 bg-white p-2 transition-[width] md:flex ${
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-gray-200 bg-surface p-2 transition-[width] md:flex ${
           collapsed ? "w-10" : "w-30"
         }`}
       >
@@ -106,6 +107,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
             {designSystemIcon}
             {!collapsed && <span className="truncate">Design system</span>}
           </Link>
+          <ThemeToggle
+            showLabel={!collapsed}
+            className={`${linkBase} w-full text-gray-500 hover:bg-gray-100 hover:text-gray-900`}
+          />
           <button
             type="button"
             onClick={() => writeCollapsed(!collapsed)}
@@ -122,11 +127,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       {/* Page content; leaves room for the bottom tab bar on mobile */}
       <div className="flex min-w-0 flex-1 flex-col pb-8 md:pb-0">
-        <header className="flex items-center justify-between border-b border-gray-200 bg-white px-2 py-2 md:hidden">
+        <header className="flex items-center justify-between border-b border-gray-200 bg-surface px-2 py-2 md:hidden">
           <Link href="/" className="text-lg font-bold tracking-tight text-primary">
             HMI Explorer
           </Link>
-          <Badge>Version de test</Badge>
+          <div className="flex items-center gap-1">
+            <Badge>Version de test</Badge>
+            <ThemeToggle className="flex h-5 w-5 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
+          </div>
         </header>
         {children}
       </div>
@@ -134,7 +142,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       {/* Bottom tab bar, below 768 px */}
       <nav
         aria-label="Modules"
-        className="fixed inset-x-0 bottom-0 z-10 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-gray-200 bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <ul className="grid h-8 grid-cols-6">
           {navItems.map((item) => {
